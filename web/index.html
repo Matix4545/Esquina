@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Esquina · Cajeme</title>
-<meta name="claude:search" content="Herramienta interactiva de geomarketing para Cajeme, Sonora. Se toca un punto en el plano de manzanas, se elige el giro y se ve la venta mensual estimada, el percentil frente a los negocios existentes, los hogares y el nivel socioeconómico cercanos, y a qué competidores les quitaría clientes. Modo para comparar todos los giros en un punto. Estilo estudio de mercado con modelo de Huff.">
+<meta name="claude:search" content="Herramienta interactiva de geomarketing para Cajeme, Sonora. Se toca un punto en el plano de manzanas, se elige el giro y se ve la venta mensual estimada, el percentil frente a los negocios existentes, los hogares y el nivel socioeconómico cercanos, y a qué competidores les quitaría clientes. Modo para comparar todos los giros en un punto y modo que recorre todas las manzanas de una localidad y propone los cinco mejores lugares para abrir un giro, con mapa de calor. Estilo estudio de mercado con modelo de Huff.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
@@ -31,8 +31,8 @@ h1,h2,.v,.pctn{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weigh
 h1{font-size:32px;line-height:1.05;margin:0 0 6px;text-wrap:balance}
 .sub{color:var(--ink2);margin:0 0 18px;font-size:15px}
 h2{font-size:17px;margin:22px 0 10px}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:12px}
-.seg button{min-height:40px;border:0;border-radius:8px;background:none;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{min-height:44px;border:0;border-radius:8px;background:none;color:var(--ink);font:500 14.5px/1.2 Inter,sans-serif;cursor:pointer;padding:4px 6px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 label{display:block;font-size:13px;color:var(--ink2);margin:10px 0 4px}
 select,input[type=text],input[type=number]{width:100%;min-height:44px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--mzl);border-radius:8px;padding:8px 10px}
@@ -70,6 +70,18 @@ td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}
 .notas{padding-left:18px;color:var(--ink2);font-size:14px}.notas li{margin:4px 0}
 details{margin-top:18px;font-size:14px;color:var(--ink2)}summary{cursor:pointer;color:var(--ink);min-height:32px}
 .pie{margin-top:24px;font-size:12.5px;color:var(--ink2)}
+.top{list-style:none;margin:0;padding:0}
+.top li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.nb{grid-row:span 5;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 16px "Space Grotesk",Inter,sans-serif}
+.top li:first-child .nb{background:var(--green);color:#0b0b10}
+.top .cn{font-weight:600;font-size:16px}.nw{white-space:nowrap}
+.top .tv{font-size:15px}.top .tv b{font:500 20px "Space Grotesk",Inter,sans-serif;white-space:nowrap}
+.top .td{font-size:13.5px;color:var(--ink2)}
+.acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.acc .btn{display:inline-grid;place-items:center;text-decoration:none;min-height:40px;font-size:14px;padding:0 12px}
+.npin{border-radius:50%;background:var(--ink);color:var(--bg);border:3px solid var(--bg);display:grid;place-items:center;font:600 14px "Space Grotesk",Inter,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.npin.uno{background:var(--green);color:#0b0b10}
+.ley .ln{display:flex;flex-wrap:wrap;gap:2px 10px}
+.ley b.nmini{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 10px Inter,sans-serif;margin-right:6px}
 .mapa{position:relative}
 #mapa{position:absolute;inset:0;background:var(--mar)}
 .leaflet-container{background:var(--mar);font:13px Inter,sans-serif}
@@ -96,19 +108,21 @@ details{margin-top:18px;font-size:14px;color:var(--ink2)}summary{cursor:pointer;
 </head>
 <body>
 <div class="app">
- <header class="cab"><h1>¿Cuánto vendería un negocio aquí?</h1><p class="sub">Cajeme, Sonora · toca el plano y elige el giro</p></header>
+ <header class="cab"><h1 class="t1">¿Cuánto vendería un negocio aquí?</h1><p class="sub t2">Cajeme, Sonora · toca el plano y elige el giro</p></header>
  <section class="panel" aria-label="Controles y resultados">
-  <div class="solo-ancho"><h1>¿Cuánto vendería un negocio aquí?</h1><p class="sub">Cajeme, Sonora · toca el plano y elige el giro</p></div>
+  <div class="solo-ancho"><h1 class="t1">¿Cuánto vendería un negocio aquí?</h1><p class="sub t2">Cajeme, Sonora · toca el plano y elige el giro</p></div>
   <div class="seg" role="group" aria-label="Modo">
    <button type="button" id="m-sondeo" aria-pressed="true">Un giro</button>
    <button type="button" id="m-radar" aria-pressed="false">Todos los giros</button>
+   <button type="button" id="m-atlas" aria-pressed="false">Mejores lugares</button>
   </div>
   <div id="ctl-giro">
    <label for="giro">Giro</label><select id="giro"></select>
    <label for="emp">Personas que trabajarían ahí</label><input id="emp" type="number" min="1" max="300" step="1" inputmode="numeric">
   </div>
-  <label for="coords">Pega coordenadas o un enlace de Google Maps</label>
-  <form class="fila" id="f-coords"><input id="coords" type="text" placeholder="27.4863, -109.9406" autocomplete="off"><button class="btn" type="submit">Ir</button></form>
+  <div id="ctl-zona"><label for="zona">Dónde buscar</label><select id="zona"></select></div>
+  <div id="ctl-coords"><label for="coords">Pega coordenadas o un enlace de Google Maps</label>
+  <form class="fila" id="f-coords"><input id="coords" type="text" placeholder="27.4863, -109.9406" autocomplete="off"><button class="btn" type="submit">Ir</button></form></div>
   <label class="chk"><input type="checkbox" id="ov" checked><span>Contar los negocios que sólo están en Overture (páginas de internet; cuentan como medio negocio)</span></label>
   <p class="msg" id="estado" role="status">Cargando datos…</p>
   <div id="res"></div>
@@ -124,8 +138,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=new Intl.NumberFormat('es-MX',{maximumFractionDigits:0});
 const pesos=x=>'$'+fmt.format(x);
-const corto=x=>!isFinite(x)?'—':x>=1e6?'$'+(x/1e6).toFixed(1).replace('.0','')+' millones':x>=1e4?'$'+fmt.format(x/1e3)+' mil':x>=1e3?'$'+(x/1e3).toFixed(1).replace('.0','')+' mil':'$'+fmt.format(x);
-const metros=x=>!isFinite(x)?'—':x>=1000?(x/1000).toFixed(1)+' km':fmt.format(x)+' m';
+const corto=x=>!isFinite(x)?'—':x>=1e6?'$'+(x/1e6).toFixed(1).replace('.0','')+'\u00a0millones':x>=1e4?'$'+fmt.format(x/1e3)+'\u00a0mil':x>=1e3?'$'+(x/1e3).toFixed(1).replace('.0','')+'\u00a0mil':'$'+fmt.format(x);
+const metros=x=>!isFinite(x)?'—':x>=1000?(x/1000).toFixed(1)+'\u00a0km':fmt.format(x)+'\u00a0m';
+const colonia=i=>i>=0&&D.mz.col&&D.mz.col[i]>=0?D.colonias[D.mz.col[i]]:'';
 const rangoTxt=(a,b)=>Math.abs(b-a)<0.5?corto(a):corto(a)+' – '+corto(b);
 const guardar=(k,v)=>{try{localStorage.setItem('esquina.'+k,v)}catch(e){}};
 const leer=k=>{try{return localStorage.getItem('esquina.'+k)}catch(e){return null}};
@@ -173,18 +188,29 @@ function mercado(clave,ov){
  const uno=new Float64Array(n).fill(1);
  return cache[key]={g,T,px:pxa,py:pya,pd,pm,sx,sy,A,uno,idx,N,gs,gd,S,V,Vs:Float64Array.from(V).sort(),pesoTot,demTot};
 }
+function pctDe(m,v){let lo=0,hi=m.Vs.length;while(lo<hi){const mid=(lo+hi)>>1;if(m.Vs[mid]<=v)lo=mid+1;else hi=mid}return 100*lo/Math.max(m.Vs.length,1)}
+const atlasCache={};
+function atlas(clave,ov,emp,zona){ // prueba un negocio nuevo en el centro de cada manzana (como productos.atlas + mejores)
+ const key=[clave,ov,emp,zona].join('|');if(atlasCache[key])return atlasCache[key];
+ const m=mercado(clave,ov),g=m.g,a=Math.pow(emp||g.tipico,g.alfa),mz=D.mz,cand=[];
+ for(let i=0;i<mz.x.length;i++){if(zona!=='todo'&&mz.cvegeo[i].slice(5,9)!==zona)continue;
+  let v=0;recorrer(m.gd,m.px,m.py,mz.x[i],mz.y[i],g.dmax,m.T,m.uno,(k,f)=>{const w=a*f;v+=m.pd[k]*w/(m.S[k]+w)});
+  cand.push({i,v,p:pctDe(m,v)})}
+ const sep=Math.max(800,g.radio),top=[];
+ for(const c of[...cand].sort((u,w)=>w.v-u.v)){if(top.every(t=>Math.hypot(mz.x[t.i]-mz.x[c.i],mz.y[t.i]-mz.y[c.i])>=sep)){top.push(c);if(top.length===5)break}}
+ return atlasCache[key]={cand,top,sep,emp:emp||g.tipico};
+}
 function sondeo(clave,lat,lon,emp,ov){
  const m=mercado(clave,ov),g=m.g,[x,y]=utm(lat,lon),a=Math.pow(emp||g.tipico,g.alfa),dm=g.dmax,b=g.beta,r=g.radio;
  let ventas=0,trabajo=0;const cap=new Map(),af=[];
  recorrer(m.gd,m.px,m.py,x,y,dm,m.T,m.uno,(i,f)=>{const w=a*f,c=m.pd[i]*w/(m.S[i]+w);ventas+=c;if(m.pm[i]>=0)cap.set(m.pm[i],w/(m.S[i]+w));else trabajo+=c;af.push([i,w])});
  const perd=new Map();
  for(const[i,w]of af){if(!(m.S[i]>0))continue;const k=m.pd[i]*(1/m.S[i]-1/(m.S[i]+w));recorrer(m.gs,m.sx,m.sy,m.px[i],m.py[i],dm,m.T,m.A,(j,v)=>{perd.set(j,(perd.get(j)||0)+v*k)})}
- let lo=0,hi=m.Vs.length;while(lo<hi){const mid=(lo+hi)>>1;if(m.Vs[mid]<=ventas)lo=mid+1;else hi=mid}
- const pct=100*lo/Math.max(m.Vs.length,1),aj=g.ajuste;
+ const pct=pctDe(m,ventas),aj=g.ajuste;
  const rango=aj==null?[ventas,ventas]:[Math.min(ventas,ventas*aj),Math.max(ventas,ventas*aj)];
  // zona
- const mz=D.mz,nv=D.meta.niveles,nse=Object.fromEntries(nv.map(k=>[k,0]));let hog=0,pob=0,ing=0;
- for(let i=0;i<mz.x.length;i++){if(Math.hypot(mz.x[i]-x,mz.y[i]-y)<=r){const h=mz.hog[i];hog+=h;pob+=mz.pob[i];ing+=mz.ing[i]*h;for(const k of nv)nse[k]+=mz.nse[k][i]*h}}
+ const mz=D.mz,nv=D.meta.niveles,nse=Object.fromEntries(nv.map(k=>[k,0]));let hog=0,pob=0,ing=0,cerca=-1,dc=300;
+ for(let i=0;i<mz.x.length;i++){const dd=Math.hypot(mz.x[i]-x,mz.y[i]-y);if(dd<dc){dc=dd;cerca=i}if(dd<=r){const h=mz.hog[i];hog+=h;pob+=mz.pob[i];ing+=mz.ing[i]*h;for(const k of nv)nse[k]+=mz.nse[k][i]*h}}
  for(const k of nv)nse[k]=hog?nse[k]/hog:0;
  let demR=0;recorrer(m.gd,m.px,m.py,x,y,r,m.T,m.uno,i=>{demR+=m.pd[i]});
  let nD=0,nO=0,pesoR=0;const comp=[];
@@ -197,11 +223,11 @@ function sondeo(clave,lat,lon,emp,ov){
  else if(aj>8)notas.push(`Los negocios de este giro venden ${Math.round(aj)} veces lo que los hogares reportan en la ENIGH: el monto absoluto es poco confiable, usa el percentil para comparar puntos.`);
  if(g.trabajo>0)notas.push(Math.round(100*g.trabajo)+' % del gasto se asignó a la zona de trabajo (empleo del DENUE), no al domicilio.');
  if(g.nota)notas.push(g.nota);
- return{g,x,y,emp:emp||g.tipico,ventas,rango,pct,n:m.Vs.length,cap,hog,pob,ing:hog?ing/hog:0,nse,demR,nD,nO,sat,comp,notas};
+ return{g,x,y,emp:emp||g.tipico,ventas,rango,pct,n:m.Vs.length,cap,hog,pob,ing:hog?ing/hog:0,nse,demR,nD,nO,sat,comp,notas,col:colonia(cerca)};
 }
 
 /* ---------- mapa ---------- */
-const map=L.map('mapa',{preferCanvas:true,zoomControl:true,attributionControl:true}).setView([27.4845,-109.938],14);
+const map=L.map('mapa',{preferCanvas:true,zoomSnap:.5,zoomControl:true,attributionControl:true}).setView([27.4845,-109.938],14);
 const mosaicos=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,opacity:.5,attribution:'© OpenStreetMap'}).addTo(map);
 let algunMosaico=false;mosaicos.on('tileload',()=>{algunMosaico=true});mosaicos.on('tileerror',()=>{if(!algunMosaico&&map.hasLayer(mosaicos))map.removeLayer(mosaicos)});
 map.attributionControl.setPrefix(false).addAttribution('Manzanas: INEGI');
@@ -223,39 +249,58 @@ function pintar(s){
  const R=[C.r1,C.r2,C.r3,C.r4,C.r5];
  for(const[i,v]of s.cap){if(!(v>=CORTES[0]))continue;let c=0;while(c<4&&v>=CORTES[c+1])c++;for(const p of porMz.get(i)||[]){p.setStyle({fillColor:R[c],fillOpacity:.95});pintadas.push(p)}}
 }
+const ACORTES=[25,50,75,90,97]; // percentil que tendría un negocio nuevo en la manzana
+function pintarAtlas(A){
+ for(const p of pintadas)p.setStyle(estiloBase());pintadas=[];
+ const R=[C.r1,C.r2,C.r3,C.r4,C.r5];
+ for(const c of A.cand){if(c.p<ACORTES[0])continue;let k=0;while(k<4&&c.p>=ACORTES[k+1])k++;for(const p of porMz.get(c.i)||[]){p.setStyle({fillColor:R[k],fillOpacity:.95});pintadas.push(p)}}
+}
+const radioAtlas=()=>{const z=map.getZoom();return z<=12?1.3:z<=13?2:z<=14?3:4};
+map.on('zoomend',()=>{if(modo==='atlas'){const r=radioAtlas();capaNeg.eachLayer(l=>l.setRadius(r))}});
 function competidores(clave,ov){
- capaNeg.clearLayers();if(!clave)return;const N=D.neg[clave];
+ capaNeg.clearLayers();if(!clave)return;const N=D.neg[clave],ch=modo==='atlas',ra=radioAtlas();
  for(let j=0;j<N.x.length;j++){if(N.ov[j]&&!ov)continue;
-  L.circleMarker([N.lat[j],N.lon[j]],{renderer:lienzo,radius:Math.min(4+Math.sqrt(N.emp[j]),9),color:C.bg,weight:1.5,fillColor:N.ov[j]?C.overture:C.denue,fillOpacity:1})
+  L.circleMarker([N.lat[j],N.lon[j]],{renderer:lienzo,radius:ch?ra:Math.min(4+Math.sqrt(N.emp[j]),9),color:C.bg,weight:ch?.5:1.5,fillColor:N.ov[j]?C.overture:C.denue,fillOpacity:1})
    .bindTooltip(esc(N.nombre[j])+(N.ov[j]?'<br><small>Sólo en Overture</small>':'')).addTo(capaNeg)}
 }
 function leyenda(){
- const g=modo==='sondeo';
+ const g=modo==='sondeo',neg='<span><i style="background:var(--denue)"></i>Competidor (DENUE)</span><span><i style="background:var(--overture)"></i>Sólo en Overture</span>';
+ if(modo==='atlas'){$('ley').innerHTML=`<span class="ln"><span><b class="nmini">1</b>Mejores lugares</span><span><i style="background:var(--denue)"></i>Competidor</span><span><i style="background:var(--overture)"></i>Overture</span></span><span>Percentil de un negocio nuevo<span class="solo-ancho"> en cada manzana</span>:</span><span class="ramp">${['25–50','50–75','75–90','90–97','97+'].map((t,k)=>`<span><i style="background:var(--r${k+1})"></i><small>${t}</small></span>`).join('')}</span>`;return}
  $('ley').innerHTML=g?`<span><i style="background:var(--denue)"></i>Competidor (DENUE)</span><span><i style="background:var(--overture)"></i>Sólo en Overture</span><span>Parte del gasto de cada manzana que se llevaría:</span><span class="ramp">${['1–5','5–10','10–20','20–40','40+'].map((t,k)=>`<span><i style="background:var(--r${k+1})"></i><small>${t}</small></span>`).join('')}<small>&nbsp;%</small></span>`
   :'<span>Círculos: 800 m, 1.5 km y 3 km</span>';
 }
 
 /* ---------- interfaz ---------- */
-let modo=leer('modo')==='radar'?'radar':'sondeo',punto=null;
-const sel=$('giro'),empI=$('emp'),ovI=$('ov');
-function fijarModo(m){modo=m;guardar('modo',m);$('m-sondeo').setAttribute('aria-pressed',m==='sondeo');$('m-radar').setAttribute('aria-pressed',m==='radar');$('ctl-giro').style.display=m==='sondeo'?'':'none';competidores(m==='sondeo'?sel.value:null,ovI.checked);leyenda();calcular()}
+const MODOS=['sondeo','radar','atlas'];
+let modo=MODOS.includes(leer('modo'))?leer('modo'):'sondeo',punto=null,encuadre=null;
+const sel=$('giro'),empI=$('emp'),ovI=$('ov'),zonaI=$('zona');
+const TITULOS={sondeo:['¿Cuánto vendería un negocio aquí?','Cajeme, Sonora · toca el plano y elige el giro'],radar:['¿Qué negocio conviene aquí?','Cajeme, Sonora · toca el plano para comparar los 26 giros'],atlas:['¿Dónde conviene abrir?','Cajeme, Sonora · elige el giro y la zona; toca una manzana para ver su detalle']};
+function fijarModo(m,calc=true){
+ modo=m;guardar('modo',m);for(const k of MODOS)$('m-'+k).setAttribute('aria-pressed',k===m);
+ $('ctl-giro').style.display=m==='radar'?'none':'';$('ctl-zona').style.display=m==='atlas'?'':'none';$('ctl-coords').style.display=m==='atlas'?'none':'';
+ for(const e of document.querySelectorAll('.t1'))e.textContent=TITULOS[m][0];for(const e of document.querySelectorAll('.t2'))e.textContent=TITULOS[m][1];
+ if(pin){if(m==='atlas')map.removeLayer(pin);else if(punto)pin.addTo(map)}
+ if(m!=='atlas')encuadre=null;
+ competidores(m==='radar'?null:sel.value,ovI.checked);leyenda();if(calc)calcular()}
 function fijarPunto(lat,lon,centrar){
  punto=[lat,lon];
  if(!pin){pin=L.marker(punto,{draggable:true,keyboard:true,title:'Tu punto',icon:L.divIcon({className:'pin',iconSize:[22,22]})}).addTo(map);pin.on('dragend',()=>{const p=pin.getLatLng();fijarPunto(p.lat,p.lng)})}
- else pin.setLatLng(punto);
+ else{pin.setLatLng(punto);if(!map.hasLayer(pin))pin.addTo(map)}
  if(centrar)map.setView(punto,Math.max(map.getZoom(),15));
  calcular();
 }
 function calcular(){
- if(!D)return;capaPunto.clearLayers();
- if(!punto){$('estado').textContent='Toca un punto del plano, arrastra el marcador o pega coordenadas.';$('res').innerHTML='<button class="btn sec" id="ej" type="button">Probar en el centro de Obregón</button>';$('ej').onclick=()=>fijarPunto(27.4863,-109.9406,true);$('flot').innerHTML='';return}
+ if(!D)return;
+ if(modo==='atlas'){$('estado').textContent='Probando cada manzana…';setTimeout(()=>{if(modo==='atlas'){capaPunto.clearLayers();verAtlas()}},10);return}
+ capaPunto.clearLayers();
+ if(!punto){for(const p of pintadas)p.setStyle(estiloBase());pintadas=[];$('estado').textContent='Toca un punto del plano, arrastra el marcador o pega coordenadas.';$('res').innerHTML='<button class="btn sec" id="ej" type="button">Probar en el centro de Obregón</button>';$('ej').onclick=()=>fijarPunto(27.4863,-109.9406,true);$('flot').innerHTML='';return}
  $('estado').textContent='Calculando…';
- setTimeout(()=>{modo==='sondeo'?verSondeo():verRadar();},10);
+ setTimeout(()=>{if(modo==='atlas')return;capaPunto.clearLayers();modo==='sondeo'?verSondeo():verRadar();},10);
 }
 function verSondeo(){
  const s=sondeo(sel.value,punto[0],punto[1],+empI.value||0,ovI.checked),g=s.g,r=g.radio;
  L.circle(punto,{radius:r,color:C.green,weight:2,fill:false,interactive:false}).addTo(capaPunto);pintar(s);
- $('estado').textContent=`${punto[0].toFixed(5)}, ${punto[1].toFixed(5)} · negocio de ${fmt.format(s.emp)} personas`;
+ $('estado').textContent=`${s.col?s.col+' · ':''}${punto[0].toFixed(5)}, ${punto[1].toFixed(5)} · negocio de ${fmt.format(s.emp)} personas`;
  const top=[...s.comp].sort((a,b)=>b.p-a.p).slice(0,6).filter(c=>c.p>0);
  const nv=[...D.meta.niveles].reverse(),mx=Math.max(...nv.map(k=>s.nse[k]),1);
  $('res').innerHTML=`
@@ -295,12 +340,48 @@ async function verRadar(){
   filas.push({g,s:sondeo(g.clave,pt[0],pt[1],0,ovI.checked)});
  }
  filas.sort((a,b)=>b.s.pct-a.s.pct);
- $('estado').textContent=`${punto[0].toFixed(5)}, ${punto[1].toFixed(5)} · negocio de tamaño típico de cada giro`;
+ $('estado').textContent=`${filas[0].s.col?filas[0].s.col+' · ':''}${punto[0].toFixed(5)}, ${punto[1].toFixed(5)} · negocio de tamaño típico de cada giro`;
  $('res').innerHTML=`<h2>Percentil frente a los negocios de cada giro</h2><p class="msg">100 = vendería más que todos los que ya existen. Toca un giro para ver el detalle.</p>
  <ol class="lista">${filas.map(({g,s})=>`<li data-g="${esc(g.clave)}" tabindex="0"><span class="nom">${esc(g.nombre)}</span><span class="vt">${rangoTxt(...s.rango)}</span><span class="bp"><span class="pista"><i style="width:${s.pct}%"></i></span><span>${Math.round(s.pct)}</span></span><span class="det">${s.nD+s.nO} competidores a ${metros(g.radio)}</span></li>`).join('')}</ol>
  <p class="msg">Barra y número: percentil. A la derecha: ventas estimadas al mes.</p>`;
  for(const tr of $('res').querySelectorAll('li[data-g]')){const ir=()=>{sel.value=tr.dataset.g;guardar('giro',sel.value);empI.value='';empI.placeholder='típico: '+GI[sel.value].tipico;fijarModo('sondeo')};tr.onclick=ir;tr.onkeydown=e=>{if(e.key==='Enter')ir()}}
  const b=filas[0];$('flot').innerHTML=`Mejor giro aquí: <b>${esc(b.g.nombre)}</b> · percentil <b>${Math.round(b.s.pct)}</b>`;
+}
+const gmaps=(la,lo)=>`https://www.google.com/maps/search/?api=1&query=${la.toFixed(5)},${lo.toFixed(5)}`;
+function verDetalle(la,lo){fijarModo('sondeo',false);fijarPunto(la,lo,true)}
+function verAtlas(){
+ const clave=sel.value,ov=ovI.checked,zona=zonaI.value,g=GI[clave],mz=D.mz,r=g.radio;
+ const A=atlas(clave,ov,+empI.value||0,zona);
+ pintarAtlas(A);
+ const nomZona=zona==='todo'?'Cajeme':(D.locs.find(l=>l.cve===zona)||{n:'la zona'}).n;
+ if(!A.cand.length){$('estado').textContent='No hay manzanas con hogares en esa zona.';$('res').innerHTML='';$('flot').innerHTML='';return}
+ const enc=zona+'|'+A.top.map(c=>c.i).join(',');
+ if(encuadre!==enc){encuadre=enc; // encuadra los 5 lugares (con ~1 km alrededor) sin taparlos con la leyenda ni el resumen
+  let s=90,n=-90,o=180,e=-180;for(const c of A.top){const la=mz.lat[c.i],lo=mz.lon[c.i];s=Math.min(s,la);n=Math.max(n,la);o=Math.min(o,lo);e=Math.max(e,lo)}
+  const m=.004,tel=matchMedia('(max-width:900px)').matches,hl=$('ley').offsetHeight+20;
+  map.fitBounds([[s-m,o-m],[n+m,e+m]],{paddingTopLeft:[16,tel?hl:16],paddingBottomRight:[16,tel?90:hl],maxZoom:15})}
+ const filas=A.top.map((c,k)=>{const la=mz.lat[c.i],lo=mz.lon[c.i],s=sondeo(clave,la,lo,A.emp,ov);
+  L.marker([la,lo],{title:`${k+1}º lugar${colonia(c.i)?': '+colonia(c.i):''}`,keyboard:true,zIndexOffset:1000-k,icon:L.divIcon({className:'npin'+(k?'':' uno'),html:String(k+1),iconSize:matchMedia('(max-width:900px)').matches?[26,26]:[30,30]})}).on('click',()=>verDetalle(la,lo)).addTo(capaPunto);
+  const nv=D.meta.niveles.reduce((a,b)=>s.nse[b]>s.nse[a]?b:a);
+  return{la,lo,s,nv,col:colonia(c.i)}});
+ const mejores=A.cand.filter(c=>c.p>=50).length;
+ $('estado').textContent=`${nomZona} · ${fmt.format(A.cand.length)} manzanas probadas · negocio de ${fmt.format(A.emp)} personas`;
+ $('res').innerHTML=`<h2>Los 5 mejores lugares para ${esc(g.nombre.toLowerCase())} en ${esc(nomZona)}</h2>
+ <ol class="top">${filas.map(({la,lo,s,nv,col},k)=>`<li><span class="nb" aria-hidden="true">${k+1}</span>
+  <div class="cn">${esc(col||'Colonia sin nombre en el DENUE')}</div>
+  <div class="tv"><b>${rangoTxt(...s.rango)}</b> al mes · <span class="nw">percentil ${Math.round(s.pct)}</span></div>
+  <div class="td">${fmt.format(s.hog)} hogares a ${metros(r)} · ingreso medio ${corto(s.ing)} · NSE más común ${esc(nv.replace('-','−'))}</div>
+  <div class="td">${s.nD+s.nO} competidores a ${metros(r)} · ${s.comp.length?'el más cercano a '+metros(s.comp[0].d):'ninguno a menos de '+metros(2*r)}</div>
+  <div class="acc"><button class="btn sec" type="button" data-k="${k}">Ver detalle</button><a class="btn sec" href="${gmaps(la,lo)}" target="_blank" rel="noopener">Ver en Google Maps ↗</a></div></li>`).join('')}</ol>
+ <p class="msg">En ${Math.round(100*mejores/A.cand.length)} de cada 100 manzanas de ${esc(nomZona)} un negocio nuevo vendería más que la mitad de los que ya existen. Los lugares están separados al menos ${metros(A.sep)} para no repetir la misma zona; el mapa los numera.</p>
+ <details><summary>Cómo se calcula</summary><ul class="notas">
+  <li>En el centro de cada una de las ${fmt.format(A.cand.length)} manzanas con viviendas se prueba un negocio nuevo de ${fmt.format(A.emp)} personas, con el mismo modelo de Huff de «Un giro»: cuánto del gasto de los hogares cercanos${g.trabajo>0?' y de quienes trabajan cerca':''} se llevaría frente a los ${fmt.format(mercado(clave,ov).Vs.length)} negocios del giro que ya existen.</li>
+  <li>Se ordenan por ventas estimadas y se toma el mejor, luego el mejor a más de ${metros(A.sep)} de él, y así hasta cinco.</li>
+  <li>El modelo premia muchos hogares con pocos competidores. No ve el paso de gente, la renta, si hay local disponible ni la visibilidad, y los fraccionamientos posteriores a 2020 no aparecen: visita las esquinas antes de decidir.</li>
+  ${g.ajuste!=null&&g.ajuste>8?`<li>Los negocios de este giro venden ${Math.round(g.ajuste)} veces lo que los hogares reportan: compara lugares por percentil, no por monto.</li>`:''}
+  ${g.nota?`<li>${esc(g.nota)}</li>`:''}</ul></details>`;
+ for(const b of $('res').querySelectorAll('button[data-k]'))b.onclick=()=>{const f=filas[+b.dataset.k];verDetalle(f.la,f.lo)};
+ const b=filas[0];$('flot').innerHTML=b?`1er lugar${b.col?' ('+esc(b.col)+')':''}: <b>${rangoTxt(...b.s.rango)}</b> al mes · percentil <b>${Math.round(b.s.pct)}</b>`:'';
 }
 function leerCoords(t){
  const m=[...String(t).matchAll(/-?\d{1,3}\.\d+/g)].map(v=>+v[0]);
@@ -324,18 +405,21 @@ async function bajar(url,avance){
   sel.innerHTML=[...D.giros].sort((a,b)=>a.nombre.localeCompare(b.nombre,'es')).map(g=>`<option value="${esc(g.clave)}">${esc(g.nombre)}</option>`).join('');
   const gg=leer('giro');sel.value=GI[gg]?gg:'tortilleria';empI.placeholder='típico: '+GI[sel.value].tipico;
   $('precios').textContent=D.meta.precios;
+  zonaI.innerHTML=D.locs.map(l=>`<option value="${esc(l.cve)}">${esc(l.n)}</option>`).join('')+'<option value="todo">Todo el municipio</option>';
+  const zz=leer('zona');zonaI.value=[...zonaI.options].some(o=>o.value===zz)?zz:D.locs[0].cve;
   dibujarManzanas(p);fijarModo(modo);
  }catch(e){$('estado').textContent='No se pudieron cargar los datos. Recarga la página.';console.error(e)}
 })();
 sel.onchange=()=>{guardar('giro',sel.value);empI.value='';empI.placeholder='típico: '+GI[sel.value].tipico;competidores(sel.value,ovI.checked);calcular()};
-empI.onchange=calcular;ovI.onchange=()=>{if(modo==='sondeo')competidores(sel.value,ovI.checked);calcular()};
-$('m-sondeo').onclick=()=>fijarModo('sondeo');$('m-radar').onclick=()=>fijarModo('radar');
-map.on('click',e=>fijarPunto(e.latlng.lat,e.latlng.lng));
+empI.onchange=calcular;ovI.onchange=()=>{if(modo!=='radar')competidores(sel.value,ovI.checked);calcular()};
+for(const k of MODOS)$('m-'+k).onclick=()=>fijarModo(k);
+zonaI.onchange=()=>{guardar('zona',zonaI.value);calcular()};
+map.on('click',e=>{if(modo==='atlas')fijarModo('sondeo',false);fijarPunto(e.latlng.lat,e.latlng.lng)});
 $('f-coords').addEventListener('submit',e=>{e.preventDefault();const c=leerCoords($('coords').value);if(c)fijarPunto(c[0],c[1],true);else $('estado').textContent='No encontré coordenadas de Cajeme en eso. Ejemplo: 27.4863, -109.9406'});
-const tema=()=>{if(!D)return;C=paleta();for(const p of manz)p.setStyle(estiloBase());competidores(modo==='sondeo'?sel.value:null,ovI.checked);calcular()};
+const tema=()=>{if(!D)return;C=paleta();for(const p of manz)p.setStyle(estiloBase());competidores(modo==='radar'?null:sel.value,ovI.checked);calcular()};
 new MutationObserver(tema).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',tema);
-window.esquina={sondeo,utm,listo:()=>!!D};
+window.esquina={sondeo,atlas,utm,listo:()=>!!D};
 }
 </script>
 </body>

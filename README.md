@@ -20,7 +20,10 @@ en [`ejemplos/`](ejemplos/). `python -m esquina giros` lista los 26 giros.
 [`web/`](web/) es una app de una sola página que hace el Sondeo y el Radar en el navegador,
 sin servidor: se toca un punto en el plano (o se pegan coordenadas de Google Maps), se elige
 el giro y sale la venta estimada, el percentil, la zona y a quién le quitaría clientes. Con
-«Todos los giros» ordena los 26 giros para ese punto.
+«Todos los giros» ordena los 26 giros para ese punto, y con «Mejores lugares» prueba el
+giro en cada manzana de una localidad (el Atlas, por manzana en vez de hexágono), pinta el
+plano con el percentil que tendría un negocio nuevo y propone los 5 mejores lugares
+separados entre sí, con su colonia y un enlace a Google Maps.
 
 ```bash
 python -m esquina web                     # regenera web/datos.json y web/manzanas.json
@@ -160,6 +163,7 @@ python -m etl.censo                  # manzanas de Cajeme
 python -m etl.enigh                  # hogares ENIGH con NSE y gasto por giro
 python -m etl.demanda                # calibración manzana por manzana (≈ 1 min)
 python -m etl.negocios               # DENUE + Overture
+python -m etl.colonias               # colonia de cada manzana (del DENUE, para ubicarse)
 python -m etl.validar                # prueba ciega + Censos Económicos (unos minutos)
 python -m esquina equilibrio
 ```

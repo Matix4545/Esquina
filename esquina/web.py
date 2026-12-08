@@ -56,16 +56,26 @@ def datos() -> dict:
             "peso": _r(c.peso, 2), "ov": c.fuente.eq("overture").astype(int).tolist(),
         }
     f = rutas.FACTOR_PRECIOS_ENIGH
-    loc = mz.groupby("localidad").agg(lat=("lat", "mean"), lon=("lon", "mean"), hog=("hogares_hoy", "sum"))
-    locs = [{"n": nombre, "lat": round(r.lat, 5), "lon": round(r.lon, 5), "hog": round(r.hog)}
-            for nombre, r in loc.iterrows() if r.hog >= 200]
+    # Colonia de cada manzana (etl/colonias.py), como índice a una lista de nombres.
+    archivo_col = rutas.PROCESADOS / "colonias_cajeme.parquet"
+    col = mz.cvegeo.map(pd.read_parquet(archivo_col).set_index("cvegeo").colonia) if archivo_col.exists() \
+        else pd.Series(None, index=mz.index, dtype=object)
+    nombres_col = sorted(col.dropna().unique())
+    indice_col = {c: k for k, c in enumerate(nombres_col)}
+    loc = mz.groupby("localidad").agg(lat=("lat", "mean"), lon=("lon", "mean"), hog=("hogares_hoy", "sum"),
+                                      cve=("cvegeo", lambda c: c.iloc[0][5:9]))
+    locs = [{"n": nombre, "cve": r.cve, "lat": round(r.lat, 5), "lon": round(r.lon, 5), "hog": round(r.hog)}
+            for nombre, r in loc.sort_values("hog", ascending=False).iterrows() if r.hog >= 200]
     return {
         "meta": {"precios": rutas.INPC_ACTUAL_FECHA, "denue": "11/2026", "d0": 100.0,
                  "crecimiento": rutas.CRECIMIENTO_HOGARES, "niveles": amai.NIVELES},
         "giros": giros,
         "locs": locs,
+        "colonias": nombres_col,
         "mz": {
             "cvegeo": mz.cvegeo.tolist(), "x": _r(mz.x), "y": _r(mz.y),
+            "lat": _r(mz.lat, 5), "lon": _r(mz.lon, 5),
+            "col": [indice_col.get(c, -1) for c in col],
             "hog": _r(mz.hogares_hoy, 2), "pob": _r(mz.poblacion * rutas.CRECIMIENTO_HOGARES, 1),
             "ing": _r(mz.ingreso_mes * f),
             "nse": {nv: _r(100 * mz[f"nse_{nv}"], 1) for nv in amai.NIVELES},

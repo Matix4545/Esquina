@@ -16,7 +16,7 @@ def test_datos_y_poligonos():
     d = web.datos()
     n = len(d["mz"]["cvegeo"])
     assert n > 1000
-    for k in ("x", "y", "hog", "pob", "ing"):
+    for k in ("x", "y", "lat", "lon", "hog", "pob", "ing"):
         assert len(d["mz"][k]) == n
     assert {g["clave"] for g in d["giros"]} == {g.clave for g in GIROS}
     for g in d["giros"]:
@@ -28,5 +28,8 @@ def test_datos_y_poligonos():
     hog = np.array(d["mz"]["hog"])
     gasto = (hog * np.array(d["mz"]["g"]["tortilleria"])).sum()
     assert gasto == pytest.approx(m.puntos.demanda.sum(), rel=1e-3)
+    assert len(d["mz"]["col"]) == n and max(d["mz"]["col"]) < len(d["colonias"])
+    cves = {m[5:9] for m in d["mz"]["cvegeo"]}
+    assert all(l["cve"] in cves for l in d["locs"]) and d["locs"][0]["n"] == "Ciudad Obregón"
     p = web.poligonos(d["mz"]["cvegeo"])
     assert len(p["anillos"]) == len(p["mz"]) and max(p["mz"]) < n
