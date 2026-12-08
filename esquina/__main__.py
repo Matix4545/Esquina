@@ -5,6 +5,7 @@
   python -m esquina radar   --lat 27.4863 --lon -109.9406 [--giros farmacia,papeleria]
   python -m esquina atlas   --giro farmacia [--resolucion 9]
   python -m esquina equilibrio
+  python -m esquina web          (datos de la app web en web/)
 
 Cada producto escribe un reporte HTML en ``reportes/`` (o donde diga ``--salida``) y un
 resumen en la terminal. ``--sin-overture`` usa sólo competidores del DENUE.
@@ -97,6 +98,11 @@ def cmd_equilibrio(a) -> None:
     print(f"Guardado en {destino}")
 
 
+def cmd_web(a) -> None:
+    from esquina import web
+    web.main()
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="esquina", description="Inteligencia de ubicación para Cajeme")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -130,6 +136,7 @@ def main(argv: list[str] | None = None) -> None:
     t.set_defaults(f=cmd_atlas)
 
     sub.add_parser("equilibrio", help="prueba de equilibrio sobre los negocios existentes").set_defaults(f=cmd_equilibrio)
+    sub.add_parser("web", help="exporta los datos de la app web (web/)").set_defaults(f=cmd_web)
     a = p.parse_args(argv)
     a.f(a)
 

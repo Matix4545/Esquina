@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esquina · Cajeme</title>
+<meta name="claude:search" content="Herramienta interactiva de geomarketing para Cajeme, Sonora. Se toca un punto en el plano de manzanas, se elige el giro y se ve la venta mensual estimada, el percentil frente a los negocios existentes, los hogares y el nivel socioeconómico cercanos, y a qué competidores les quitaría clientes. Modo para comparar todos los giros en un punto. Estilo estudio de mercado con modelo de Huff.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="leaflet.css">
+<style>
+/* VOICE: herramienta de trabajo precisa, como la mesa de gráficos de un buen periódico.
+   IDEA: un plano catastral de Cajeme donde se marca la esquina con lápiz.
+   PICTURE: el plano de manzanas, grande, que se pinta con lo que captaría el negocio.
+   COLOUR and TYPE: blanco, tinta #0b0b10, verde señal #00a862 tras la cifra principal; Space Grotesk 500 + Inter.
+   LAYOUT: panel de controles y resultados a la izquierda, plano a la derecha; en teléfono: título, plano, panel. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eef5f0);--ink2:light-dark(#596068,#9db3a6);
+ --line:light-dark(#e2e6e3,#1d3328);--mist:light-dark(#eafaf2,#0e2419);--green:light-dark(#00a862,#19c27a);
+ --mar:light-dark(#f4f6f4,#0a1912);--mz:light-dark(#dfe5e1,#1a3025);--mzl:light-dark(#c9d1cc,#28463a);
+ --denue:light-dark(#f47230,#e76624);--overture:light-dark(#257de0,#338ced);
+ --r1:light-dark(#c9f0dc,#124a30);--r2:light-dark(#8fdeb8,#16683f);--r3:light-dark(#4cc68f,#1b8a52);
+ --r4:light-dark(#00a862,#2db872);--r5:light-dark(#00703f,#8be6b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.v,.pctn{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:500}
+.app{display:grid;grid-template-columns:minmax(340px,420px) 1fr;height:100vh}
+.panel{overflow-y:auto;padding:24px 24px 32px;border-right:1px solid var(--line)}
+h1{font-size:32px;line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--ink2);margin:0 0 18px;font-size:15px}
+h2{font-size:17px;margin:22px 0 10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{min-height:40px;border:0;border-radius:8px;background:none;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+label{display:block;font-size:13px;color:var(--ink2);margin:10px 0 4px}
+select,input[type=text],input[type=number]{width:100%;min-height:44px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--mzl);border-radius:8px;padding:8px 10px}
+.fila{display:flex;gap:8px}.fila input{flex:1}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.btn.sec{background:none;color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink2);margin-top:12px}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--green)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.msg{color:var(--ink2);font-size:14px;margin:12px 0}
+.cifra{background:var(--green);color:#0b0b10;border-radius:12px;padding:16px 18px;margin-top:18px}
+.cifra .k{font-size:14px}.cifra .v{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:4px 0;white-space:nowrap}
+.cifra .n{font-size:13px}
+.pct{margin-top:16px}.pctn{font-size:28px}
+.metro{position:relative;height:10px;border-radius:5px;background:var(--mist);margin:8px 0 6px;border:1px solid var(--line)}
+.metro i{position:absolute;top:-5px;width:4px;height:18px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
+.metro b{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--green);opacity:.55}
+.ejes{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2)}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:18px 0 0}
+dt{font-size:13px;color:var(--ink2)}dd{margin:2px 0 0;font:500 20px "Space Grotesk",Inter,sans-serif}dd small{display:block;font:13px Inter,sans-serif;color:var(--ink2)}
+.barras{display:grid;gap:6px}
+.barra{display:grid;grid-template-columns:3.2em 1fr 3.4em;align-items:center;gap:8px;font-size:14px}
+.barra span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pista{height:14px;background:var(--mist);border-radius:4px}.pista i{display:block;height:100%;background:var(--green);border-radius:0 4px 4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{border-bottom:1px solid var(--line);padding:10px 4px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 12.5em;gap:2px 12px}
+.lista li:hover,.lista li:focus-visible{background:var(--mist)}
+.lista .nom{font-weight:500}.lista .vt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lista .bp{display:grid;grid-template-columns:minmax(0,1fr) 2.2em;gap:8px;align-items:center}.lista .bp span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.lista .det{font-size:12.5px;color:var(--ink2);text-align:right;white-space:nowrap}
+th{text-align:left;font-weight:500;color:var(--ink2);border-bottom:1px solid var(--mzl);padding:6px 4px}
+td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.notas{padding-left:18px;color:var(--ink2);font-size:14px}.notas li{margin:4px 0}
+details{margin-top:18px;font-size:14px;color:var(--ink2)}summary{cursor:pointer;color:var(--ink);min-height:32px}
+.pie{margin-top:24px;font-size:12.5px;color:var(--ink2)}
+.mapa{position:relative}
+#mapa{position:absolute;inset:0;background:var(--mar)}
+.leaflet-container{background:var(--mar);font:13px Inter,sans-serif}
+.ley{position:absolute;left:12px;bottom:22px;z-index:500;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--ink2);display:grid;gap:4px;max-width:260px}
+.ley i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.ley .ramp{display:flex;gap:3px;align-items:flex-end}.ley .ramp span{display:grid;justify-items:center;gap:2px}.ley .ramp i{border-radius:2px;margin:0;width:34px;height:10px}.ley small{font-size:11px}
+.flot{display:none}
+.pin{width:22px!important;height:22px!important;margin:-11px 0 0 -11px!important;border-radius:50%;background:var(--ink);border:4px solid var(--green);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.loc{background:none;border:0;box-shadow:none;font:600 12px Inter,sans-serif;color:var(--ink2);white-space:nowrap;text-shadow:0 0 3px var(--mar),0 0 3px var(--mar)}
+.loc::before{display:none}
+@media (max-width:900px){
+ .app{display:flex;flex-direction:column;height:auto}
+ .panel{border:0;padding:18px 16px 28px;order:3}
+ .cab{order:1;padding:18px 16px 0}
+ .mapa{order:2;height:58vh;min-height:360px}
+ .flot{display:block;position:absolute;left:10px;right:10px;bottom:10px;z-index:600;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+ .flot:empty{display:none}.flot b{font:500 18px "Space Grotesk",Inter,sans-serif}
+ .ley{top:10px;bottom:auto;left:auto;right:10px;max-width:230px;padding:6px 8px}
+ .solo-ancho{display:none}
+}
+@media (min-width:901px){.cab{display:none}}
+@media (prefers-reduced-motion:no-preference){.cifra{animation:entra .25s ease-out}@keyframes entra{from{opacity:.4;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="cab"><h1>¿Cuánto vendería un negocio aquí?</h1><p class="sub">Cajeme, Sonora · toca el plano y elige el giro</p></header>
+ <section class="panel" aria-label="Controles y resultados">
+  <div class="solo-ancho"><h1>¿Cuánto vendería un negocio aquí?</h1><p class="sub">Cajeme, Sonora · toca el plano y elige el giro</p></div>
+  <div class="seg" role="group" aria-label="Modo">
+   <button type="button" id="m-sondeo" aria-pressed="true">Un giro</button>
+   <button type="button" id="m-radar" aria-pressed="false">Todos los giros</button>
+  </div>
+  <div id="ctl-giro">
+   <label for="giro">Giro</label><select id="giro"></select>
+   <label for="emp">Personas que trabajarían ahí</label><input id="emp" type="number" min="1" max="300" step="1" inputmode="numeric">
+  </div>
+  <label for="coords">Pega coordenadas o un enlace de Google Maps</label>
+  <form class="fila" id="f-coords"><input id="coords" type="text" placeholder="27.4863, -109.9406" autocomplete="off"><button class="btn" type="submit">Ir</button></form>
+  <label class="chk"><input type="checkbox" id="ov" checked><span>Contar los negocios que sólo están en Overture (páginas de internet; cuentan como medio negocio)</span></label>
+  <p class="msg" id="estado" role="status">Cargando datos…</p>
+  <div id="res"></div>
+  <p class="pie">Datos abiertos: INEGI (Censo 2020 por manzana, ENIGH 2024, DENUE 11/2026, Censos Económicos 2024, INPC), AMAI (NSE 2024) y Overture Maps (CDLA-Permissive-2.0). Pesos de <span id="precios">hoy</span>. Son estimaciones de un modelo, no ventas observadas.</p>
+ </section>
+ <div class="mapa"><div id="mapa" role="application" aria-label="Plano de manzanas de Cajeme: toca para elegir un punto"></div>
+  <div class="ley" id="ley"></div><div class="flot" id="flot"></div></div>
+</div>
+<script src="leaflet.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=new Intl.NumberFormat('es-MX',{maximumFractionDigits:0});
+const pesos=x=>'$'+fmt.format(x);
+const corto=x=>!isFinite(x)?'—':x>=1e6?'$'+(x/1e6).toFixed(1).replace('.0','')+' millones':x>=1e4?'$'+fmt.format(x/1e3)+' mil':x>=1e3?'$'+(x/1e3).toFixed(1).replace('.0','')+' mil':'$'+fmt.format(x);
+const metros=x=>!isFinite(x)?'—':x>=1000?(x/1000).toFixed(1)+' km':fmt.format(x)+' m';
+const rangoTxt=(a,b)=>Math.abs(b-a)<0.5?corto(a):corto(a)+' – '+corto(b);
+const guardar=(k,v)=>{try{localStorage.setItem('esquina.'+k,v)}catch(e){}};
+const leer=k=>{try{return localStorage.getItem('esquina.'+k)}catch(e){return null}};
+
+/* ---------- proyección UTM 12 N (la misma de los datos) ---------- */
+function utm(lat,lon){
+ const a=6378137,f=1/298.257223563,k0=.9996,e2=f*(2-f),ep=e2/(1-e2),p=lat*Math.PI/180,l=(lon+111)*Math.PI/180;
+ const s=Math.sin(p),c=Math.cos(p),t=Math.tan(p),N=a/Math.sqrt(1-e2*s*s),T=t*t,C=ep*c*c,A=c*l;
+ const M=a*((1-e2/4-3*e2**2/64-5*e2**3/256)*p-(3*e2/8+3*e2**2/32+45*e2**3/1024)*Math.sin(2*p)+(15*e2**2/256+45*e2**3/1024)*Math.sin(4*p)-(35*e2**3/3072)*Math.sin(6*p));
+ const x=k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T*T+72*C-58*ep)*A**5/120)+5e5;
+ const y=k0*(M+N*t*(A*A/2+(5-T+9*C+4*C*C)*A**4/24+(61-58*T+T*T+600*C-330*ep)*A**6/720));
+ return [x,y];
+}
+
+/* ---------- modelo de Huff (igual que esquina/huff.py) ---------- */
+let D=null,GI={};const cache={};
+const dec=(d,b)=>Math.pow(Math.max(d,D.meta.d0)/1000,-b);
+const tablas={};
+function tabla(b,dm){const k=b+'|'+dm;if(tablas[k])return tablas[k];const n=Math.ceil(dm)+2,T=new Float64Array(n);for(let i=0;i<n;i++)T[i]=dec(i,b);return tablas[k]=T}
+function celdas(xs,ys,c){ // índice de celdas en arreglos planos
+ const n=xs.length,k=new Float64Array(n),ord=new Int32Array(n);for(let i=0;i<n;i++){k[i]=Math.floor(xs[i]/c)*1e5+Math.floor(ys[i]/c);ord[i]=i}
+ ord.sort((a,b)=>k[a]-k[b]);const ini=new Map();for(let t=0;t<n;t++){const kk=k[ord[t]];const r=ini.get(kk);if(r)r[1]=t+1;else ini.set(kk,[t,t+1])}
+ return{c,ord,ini};
+}
+function recorrer(I,xs,ys,x,y,r,T,A,fn){ // fn(j, peso·f(d)) para cada punto a ≤ r
+ const c=I.c,r2=r*r;
+ for(let ci=Math.floor((x-r)/c);ci<=Math.floor((x+r)/c);ci++)for(let cj=Math.floor((y-r)/c);cj<=Math.floor((y+r)/c);cj++){
+  const rg=I.ini.get(ci*1e5+cj);if(!rg)continue;
+  for(let t=rg[0];t<rg[1];t++){const j=I.ord[t],dx=xs[j]-x,dy=ys[j]-y,d2=dx*dx+dy*dy;if(d2>r2)continue;const d=Math.sqrt(d2),q=d|0;fn(j,A[j]*(T[q]+(d-q)*(T[q+1]-T[q])))}}
+}
+function mercado(clave,ov){
+ const key=clave+(ov?'+':'-');if(cache[key])return cache[key];
+ const g=GI[clave],mz=D.mz,gv=mz.g[clave],dm=g.dmax,b=g.beta,T=tabla(b,dm);
+ let tot=0;for(let i=0;i<gv.length;i++)tot+=mz.hog[i]*gv[i];
+ const px=[],py=[],pd=[],pm=[];
+ for(let i=0;i<gv.length;i++){const d=mz.hog[i]*gv[i]*(1-g.trabajo);if(d>0){px.push(mz.x[i]);py.push(mz.y[i]);pd.push(d);pm.push(i)}}
+ if(g.trabajo>0){const E=D.emp;let se=0;for(const e of E.e)se+=e;for(let k=0;k<E.e.length;k++){const d=tot*g.trabajo*E.e[k]/se;if(d>0){px.push(E.x[k]);py.push(E.y[k]);pd.push(d);pm.push(-1)}}}
+ const N=D.neg[clave],idx=[];for(let j=0;j<N.x.length;j++)if(ov||!N.ov[j])idx.push(j);
+ const sx=Float64Array.from(idx,j=>N.x[j]),sy=Float64Array.from(idx,j=>N.y[j]),A=Float64Array.from(idx,j=>N.peso[j]*Math.pow(N.emp[j],g.alfa));
+ const pxa=Float64Array.from(px),pya=Float64Array.from(py);
+ const gs=celdas(sx,sy,dm),gd=celdas(pxa,pya,dm),n=pd.length,S=new Float64Array(n),V=new Float64Array(idx.length);
+ for(let i=0;i<n;i++){let s=0;recorrer(gs,sx,sy,pxa[i],pya[i],dm,T,A,(j,w)=>{s+=w});S[i]=s}
+ for(let i=0;i<n;i++){if(!(S[i]>0))continue;const r=pd[i]/S[i];recorrer(gs,sx,sy,pxa[i],pya[i],dm,T,A,(j,w)=>{V[j]+=w*r})}
+ let pesoTot=0;for(const j of idx)pesoTot+=N.peso[j];let demTot=0;for(const d of pd)demTot+=d;
+ const uno=new Float64Array(n).fill(1);
+ return cache[key]={g,T,px:pxa,py:pya,pd,pm,sx,sy,A,uno,idx,N,gs,gd,S,V,Vs:Float64Array.from(V).sort(),pesoTot,demTot};
+}
+function sondeo(clave,lat,lon,emp,ov){
+ const m=mercado(clave,ov),g=m.g,[x,y]=utm(lat,lon),a=Math.pow(emp||g.tipico,g.alfa),dm=g.dmax,b=g.beta,r=g.radio;
+ let ventas=0,trabajo=0;const cap=new Map(),af=[];
+ recorrer(m.gd,m.px,m.py,x,y,dm,m.T,m.uno,(i,f)=>{const w=a*f,c=m.pd[i]*w/(m.S[i]+w);ventas+=c;if(m.pm[i]>=0)cap.set(m.pm[i],w/(m.S[i]+w));else trabajo+=c;af.push([i,w])});
+ const perd=new Map();
+ for(const[i,w]of af){if(!(m.S[i]>0))continue;const k=m.pd[i]*(1/m.S[i]-1/(m.S[i]+w));recorrer(m.gs,m.sx,m.sy,m.px[i],m.py[i],dm,m.T,m.A,(j,v)=>{perd.set(j,(perd.get(j)||0)+v*k)})}
+ let lo=0,hi=m.Vs.length;while(lo<hi){const mid=(lo+hi)>>1;if(m.Vs[mid]<=ventas)lo=mid+1;else hi=mid}
+ const pct=100*lo/Math.max(m.Vs.length,1),aj=g.ajuste;
+ const rango=aj==null?[ventas,ventas]:[Math.min(ventas,ventas*aj),Math.max(ventas,ventas*aj)];
+ // zona
+ const mz=D.mz,nv=D.meta.niveles,nse=Object.fromEntries(nv.map(k=>[k,0]));let hog=0,pob=0,ing=0;
+ for(let i=0;i<mz.x.length;i++){if(Math.hypot(mz.x[i]-x,mz.y[i]-y)<=r){const h=mz.hog[i];hog+=h;pob+=mz.pob[i];ing+=mz.ing[i]*h;for(const k of nv)nse[k]+=mz.nse[k][i]*h}}
+ for(const k of nv)nse[k]=hog?nse[k]/hog:0;
+ let demR=0;recorrer(m.gd,m.px,m.py,x,y,r,m.T,m.uno,i=>{demR+=m.pd[i]});
+ let nD=0,nO=0,pesoR=0;const comp=[];
+ for(let j=0;j<m.sx.length;j++){const d=Math.hypot(m.sx[j]-x,m.sy[j]-y),o=m.idx[j];if(d>2*r)continue;if(d<=r){m.N.ov[o]?nO++:nD++;pesoR+=m.N.peso[o]}if(d<=2*r)comp.push({j,d,nombre:m.N.nombre[o],ov:m.N.ov[o],lat:m.N.lat[o],lon:m.N.lon[o],emp:m.N.emp[o],v:m.V[j],p:perd.get(j)||0})}
+ comp.sort((u,v)=>u.d-v.d);
+ const sat=m.pesoTot>0&&m.demTot>0?(demR/Math.max(pesoR,.5))/(m.demTot/m.pesoTot):null;
+ const notas=[];
+ if(trabajo>0)notas.push(pesos(trabajo)+' de las ventas estimadas vienen de gente que trabaja cerca, no que vive cerca.');
+ if(aj==null)notas.push('Sin dato confiable de Censos Económicos para este giro: el rango alto no se ajustó.');
+ else if(aj>8)notas.push(`Los negocios de este giro venden ${Math.round(aj)} veces lo que los hogares reportan en la ENIGH: el monto absoluto es poco confiable, usa el percentil para comparar puntos.`);
+ if(g.trabajo>0)notas.push(Math.round(100*g.trabajo)+' % del gasto se asignó a la zona de trabajo (empleo del DENUE), no al domicilio.');
+ if(g.nota)notas.push(g.nota);
+ return{g,x,y,emp:emp||g.tipico,ventas,rango,pct,n:m.Vs.length,cap,hog,pob,ing:hog?ing/hog:0,nse,demR,nD,nO,sat,comp,notas};
+}
+
+/* ---------- mapa ---------- */
+const map=L.map('mapa',{preferCanvas:true,zoomControl:true,attributionControl:true}).setView([27.4845,-109.938],14);
+const mosaicos=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,opacity:.5,attribution:'© OpenStreetMap'}).addTo(map);
+let algunMosaico=false;mosaicos.on('tileload',()=>{algunMosaico=true});mosaicos.on('tileerror',()=>{if(!algunMosaico&&map.hasLayer(mosaicos))map.removeLayer(mosaicos)});
+map.attributionControl.setPrefix(false).addAttribution('Manzanas: INEGI');
+const lienzo=L.canvas({padding:.5});
+let C={};const probe=document.createElement('span');probe.style.display='none';document.body.append(probe);
+function paleta(){const r={};for(const k of['ink','bg','mz','mzl','denue','overture','green','r1','r2','r3','r4','r5','mar']){probe.style.color=`var(--${k})`;r[k]=getComputedStyle(probe).color}return r}
+let manz=[],porMz=new Map(),pintadas=[],capaNeg=L.layerGroup().addTo(map),capaPunto=L.layerGroup().addTo(map),pin=null;
+const estiloBase=()=>({color:C.mzl,weight:.6,fillColor:C.mz,fillOpacity:.85});
+function dibujarManzanas(P){
+ const e=P.escala;
+ P.anillos.forEach((r,k)=>{let x=0,y=0;const ll=[];for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];ll.push([y/e,x/e])}
+  const pol=L.polygon(ll,{renderer:lienzo,interactive:false,...estiloBase()}).addTo(map);manz.push(pol);
+  const i=P.mz[k];if(i>=0){let l=porMz.get(i);if(!l)porMz.set(i,l=[]);l.push(pol)}});
+ for(const l of D.locs)L.tooltip({permanent:true,direction:'center',className:'loc',interactive:false}).setLatLng([l.lat,l.lon]).setContent(esc(l.n)).addTo(map);
+}
+const CORTES=[.01,.05,.1,.2,.4]; // parte del gasto de la manzana que se llevaría
+function pintar(s){
+ for(const p of pintadas)p.setStyle(estiloBase());pintadas=[];
+ const R=[C.r1,C.r2,C.r3,C.r4,C.r5];
+ for(const[i,v]of s.cap){if(!(v>=CORTES[0]))continue;let c=0;while(c<4&&v>=CORTES[c+1])c++;for(const p of porMz.get(i)||[]){p.setStyle({fillColor:R[c],fillOpacity:.95});pintadas.push(p)}}
+}
+function competidores(clave,ov){
+ capaNeg.clearLayers();if(!clave)return;const N=D.neg[clave];
+ for(let j=0;j<N.x.length;j++){if(N.ov[j]&&!ov)continue;
+  L.circleMarker([N.lat[j],N.lon[j]],{renderer:lienzo,radius:Math.min(4+Math.sqrt(N.emp[j]),9),color:C.bg,weight:1.5,fillColor:N.ov[j]?C.overture:C.denue,fillOpacity:1})
+   .bindTooltip(esc(N.nombre[j])+(N.ov[j]?'<br><small>Sólo en Overture</small>':'')).addTo(capaNeg)}
+}
+function leyenda(){
+ const g=modo==='sondeo';
+ $('ley').innerHTML=g?`<span><i style="background:var(--denue)"></i>Competidor (DENUE)</span><span><i style="background:var(--overture)"></i>Sólo en Overture</span><span>Parte del gasto de cada manzana que se llevaría:</span><span class="ramp">${['1–5','5–10','10–20','20–40','40+'].map((t,k)=>`<span><i style="background:var(--r${k+1})"></i><small>${t}</small></span>`).join('')}<small>&nbsp;%</small></span>`
+  :'<span>Círculos: 800 m, 1.5 km y 3 km</span>';
+}
+
+/* ---------- interfaz ---------- */
+let modo=leer('modo')==='radar'?'radar':'sondeo',punto=null;
+const sel=$('giro'),empI=$('emp'),ovI=$('ov');
+function fijarModo(m){modo=m;guardar('modo',m);$('m-sondeo').setAttribute('aria-pressed',m==='sondeo');$('m-radar').setAttribute('aria-pressed',m==='radar');$('ctl-giro').style.display=m==='sondeo'?'':'none';competidores(m==='sondeo'?sel.value:null,ovI.checked);leyenda();calcular()}
+function fijarPunto(lat,lon,centrar){
+ punto=[lat,lon];
+ if(!pin){pin=L.marker(punto,{draggable:true,keyboard:true,title:'Tu punto',icon:L.divIcon({className:'pin',iconSize:[22,22]})}).addTo(map);pin.on('dragend',()=>{const p=pin.getLatLng();fijarPunto(p.lat,p.lng)})}
+ else pin.setLatLng(punto);
+ if(centrar)map.setView(punto,Math.max(map.getZoom(),15));
+ calcular();
+}
+function calcular(){
+ if(!D)return;capaPunto.clearLayers();
+ if(!punto){$('estado').textContent='Toca un punto del plano, arrastra el marcador o pega coordenadas.';$('res').innerHTML='<button class="btn sec" id="ej" type="button">Probar en el centro de Obregón</button>';$('ej').onclick=()=>fijarPunto(27.4863,-109.9406,true);$('flot').innerHTML='';return}
+ $('estado').textContent='Calculando…';
+ setTimeout(()=>{modo==='sondeo'?verSondeo():verRadar();},10);
+}
+function verSondeo(){
+ const s=sondeo(sel.value,punto[0],punto[1],+empI.value||0,ovI.checked),g=s.g,r=g.radio;
+ L.circle(punto,{radius:r,color:C.green,weight:2,fill:false,interactive:false}).addTo(capaPunto);pintar(s);
+ $('estado').textContent=`${punto[0].toFixed(5)}, ${punto[1].toFixed(5)} · negocio de ${fmt.format(s.emp)} personas`;
+ const top=[...s.comp].sort((a,b)=>b.p-a.p).slice(0,6).filter(c=>c.p>0);
+ const nv=[...D.meta.niveles].reverse(),mx=Math.max(...nv.map(k=>s.nse[k]),1);
+ $('res').innerHTML=`
+ <div class="cifra"><div class="k">Ventas estimadas al mes</div><div class="v">${rangoTxt(...s.rango)}</div>
+  <div class="n">${s.rango[1]>s.rango[0]+.5?'Gasto que declaran los hogares → ajustado con lo que factura el giro en Cajeme':'Gasto que declaran los hogares (sin ajuste de Censos Económicos)'}</div></div>
+ <div class="pct"><div class="pctn">Percentil ${Math.round(s.pct)}</div>
+  <div class="metro" role="img" aria-label="Percentil ${Math.round(s.pct)} de 100"><b style="width:${s.pct}%"></b><i style="left:${s.pct}%"></i></div>
+  <div class="ejes"><span>vende menos que todos</span><span>más que todos</span></div>
+  <p class="msg">Vendería más que ${Math.round(s.pct)} de cada 100 de los ${fmt.format(s.n)} negocios del giro que ya hay en Cajeme. Es la cifra más confiable para comparar puntos.</p></div>
+ <dl>
+  <div><dt>Hogares a ${metros(r)}</dt><dd>${fmt.format(s.hog)}<small>${fmt.format(s.pob)} personas</small></dd></div>
+  <div><dt>Ingreso medio por hogar</dt><dd>${corto(s.ing)}<small>al mes</small></dd></div>
+  <div><dt>Competidores a ${metros(r)}</dt><dd>${s.nD+s.nO}<small>${s.nD} DENUE + ${s.nO} Overture</small></dd></div>
+  <div><dt>El más cercano</dt><dd>${s.comp.length?metros(s.comp[0].d):'+'+metros(2*r)}<small>${s.comp.length?esc(s.comp[0].nombre):'ninguno cerca'}</small></dd></div>
+  <div><dt>Demanda por competidor</dt><dd>${s.sat==null?'—':s.sat.toFixed(2)+'×'}<small>la de la ciudad (más de 1 = menos competido)</small></dd></div>
+  <div><dt>Gasto del giro a ${metros(r)}</dt><dd>${corto(s.demR)}<small>al mes, todos los negocios</small></dd></div>
+ </dl>
+ <h2>Nivel socioeconómico a ${metros(r)} (AMAI 2024)</h2>
+ <div class="barras">${nv.map(k=>`<div class="barra"><span>${k.replace('-','−')}</span><span class="pista"><i style="width:${100*s.nse[k]/mx}%"></i></span><span>${Math.round(s.nse[k])} %</span></div>`).join('')}</div>
+ <h2>A quién le quitaría ventas</h2>
+ ${top.length?`<table><thead><tr><th>Negocio</th><th class="num">Distancia</th><th class="num">Perdería al mes</th></tr></thead><tbody>${top.map(c=>`<tr><td>${esc(c.nombre)}${c.ov?' <small>(Overture)</small>':''}</td><td class="num">${metros(c.d)}</td><td class="num">${pesos(c.p)} (${Math.round(100*c.p/Math.max(c.v,1))} %)</td></tr>`).join('')}</tbody></table>`:'<p class="msg">No hay negocios del giro lo bastante cerca para perder clientes.</p>'}
+ <details><summary>Cómo se calcula</summary><ul class="notas">${s.notas.map(n=>`<li>${esc(n)}</li>`).join('')}
+  <li>Rango: lo bajo es lo que los hogares dicen gastar en este tipo de negocio (ENIGH 2024); lo alto lo escala por lo que los negocios del giro realmente facturan en Cajeme (Censos Económicos 2024).</li>
+  <li>Modelo de Huff: cada hogar reparte su gasto entre los negocios a su alcance según tamaño y distancia (β = ${g.beta}, α = ${g.alfa}, alcance ${metros(g.dmax)}). Los parámetros son supuestos, no se calibraron con ventas reales.</li>
+  <li>Hogares del Censo 2020 crecidos al ritmo de Cajeme: los fraccionamientos posteriores a 2020 no aparecen. El modelo no ve tráfico, plazas comerciales ni la visibilidad del local, y por eso subestima el centro y los corredores.</li></ul></details>`;
+ $('flot').innerHTML=`${esc(g.nombre)}: <b>${rangoTxt(...s.rango)}</b> al mes · percentil <b>${Math.round(s.pct)}</b>`;
+}
+let turno=0;
+async function verRadar(){
+ const yo=++turno,pt=punto;
+ for(const p of pintadas)p.setStyle(estiloBase());pintadas=[];
+ for(const r of[800,1500,3000])L.circle(punto,{radius:r,color:C.green,weight:1.5,fill:false,interactive:false}).addTo(capaPunto);
+ const filas=[];
+ for(const g of D.giros){
+  if(!cache[g.clave+(ovI.checked?'+':'-')]){$('estado').textContent=`Calculando ${filas.length+1} de ${D.giros.length} giros…`;await new Promise(r=>setTimeout(r,0))}
+  if(yo!==turno||pt!==punto||modo!=='radar')return;
+  filas.push({g,s:sondeo(g.clave,pt[0],pt[1],0,ovI.checked)});
+ }
+ filas.sort((a,b)=>b.s.pct-a.s.pct);
+ $('estado').textContent=`${punto[0].toFixed(5)}, ${punto[1].toFixed(5)} · negocio de tamaño típico de cada giro`;
+ $('res').innerHTML=`<h2>Percentil frente a los negocios de cada giro</h2><p class="msg">100 = vendería más que todos los que ya existen. Toca un giro para ver el detalle.</p>
+ <ol class="lista">${filas.map(({g,s})=>`<li data-g="${esc(g.clave)}" tabindex="0"><span class="nom">${esc(g.nombre)}</span><span class="vt">${rangoTxt(...s.rango)}</span><span class="bp"><span class="pista"><i style="width:${s.pct}%"></i></span><span>${Math.round(s.pct)}</span></span><span class="det">${s.nD+s.nO} competidores a ${metros(g.radio)}</span></li>`).join('')}</ol>
+ <p class="msg">Barra y número: percentil. A la derecha: ventas estimadas al mes.</p>`;
+ for(const tr of $('res').querySelectorAll('li[data-g]')){const ir=()=>{sel.value=tr.dataset.g;guardar('giro',sel.value);empI.value='';empI.placeholder='típico: '+GI[sel.value].tipico;fijarModo('sondeo')};tr.onclick=ir;tr.onkeydown=e=>{if(e.key==='Enter')ir()}}
+ const b=filas[0];$('flot').innerHTML=`Mejor giro aquí: <b>${esc(b.g.nombre)}</b> · percentil <b>${Math.round(b.s.pct)}</b>`;
+}
+function leerCoords(t){
+ const m=[...String(t).matchAll(/-?\d{1,3}\.\d+/g)].map(v=>+v[0]);
+ for(let i=0;i+1<m.length;i++){let[a,b]=[m[i],m[i+1]];if(a<0&&b>0)[a,b]=[b,a];if(a>26.5&&a<28.5&&b>-111&&b<-109)return[a,b]}
+ return null;
+}
+
+/* ---------- arranque ---------- */
+async function bajar(url,avance){
+ const r=await fetch(url);if(!r.ok)throw new Error(url);
+ const rd=r.body.getReader(),partes=[];let n=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;partes.push(value);n+=value.length;avance(n)}
+ return JSON.parse(new TextDecoder().decode(await new Blob(partes).arrayBuffer()));
+}
+(async()=>{
+ C=paleta();leyenda();
+ try{
+  const bytes=[0,0],av=k=>n=>{bytes[k]=n;$('estado').textContent=`Cargando datos… ${((bytes[0]+bytes[1])/1e6).toFixed(1)} MB`};
+  const[d,p]=await Promise.all([bajar('datos.json',av(0)),bajar('manzanas.json',av(1))]);D=d;
+  for(const g of D.giros)GI[g.clave]=g;
+  sel.innerHTML=[...D.giros].sort((a,b)=>a.nombre.localeCompare(b.nombre,'es')).map(g=>`<option value="${esc(g.clave)}">${esc(g.nombre)}</option>`).join('');
+  const gg=leer('giro');sel.value=GI[gg]?gg:'tortilleria';empI.placeholder='típico: '+GI[sel.value].tipico;
+  $('precios').textContent=D.meta.precios;
+  dibujarManzanas(p);fijarModo(modo);
+ }catch(e){$('estado').textContent='No se pudieron cargar los datos. Recarga la página.';console.error(e)}
+})();
+sel.onchange=()=>{guardar('giro',sel.value);empI.value='';empI.placeholder='típico: '+GI[sel.value].tipico;competidores(sel.value,ovI.checked);calcular()};
+empI.onchange=calcular;ovI.onchange=()=>{if(modo==='sondeo')competidores(sel.value,ovI.checked);calcular()};
+$('m-sondeo').onclick=()=>fijarModo('sondeo');$('m-radar').onclick=()=>fijarModo('radar');
+map.on('click',e=>fijarPunto(e.latlng.lat,e.latlng.lng));
+$('f-coords').addEventListener('submit',e=>{e.preventDefault();const c=leerCoords($('coords').value);if(c)fijarPunto(c[0],c[1],true);else $('estado').textContent='No encontré coordenadas de Cajeme en eso. Ejemplo: 27.4863, -109.9406'});
+const tema=()=>{if(!D)return;C=paleta();for(const p of manz)p.setStyle(estiloBase());competidores(modo==='sondeo'?sel.value:null,ovI.checked);calcular()};
+new MutationObserver(tema).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',tema);
+window.esquina={sondeo,utm,listo:()=>!!D};
+}
+</script>
+</body>
+</html>

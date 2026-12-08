@@ -15,13 +15,29 @@ Tres productos:
 Cada uno escribe un reporte HTML autocontenido en `reportes/` (mapa incluido). Hay ejemplos
 en [`ejemplos/`](ejemplos/). `python -m esquina giros` lista los 26 giros.
 
+## App web
+
+[`web/`](web/) es una app de una sola página que hace el Sondeo y el Radar en el navegador,
+sin servidor: se toca un punto en el plano (o se pegan coordenadas de Google Maps), se elige
+el giro y sale la venta estimada, el percentil, la zona y a quién le quitaría clientes. Con
+«Todos los giros» ordena los 26 giros para ese punto.
+
+```bash
+python -m esquina web                     # regenera web/datos.json y web/manzanas.json
+cd web && python -m http.server 8000      # abrir http://localhost:8000
+```
+
+El cálculo es el mismo modelo de Huff de `esquina/huff.py` reescrito en JavaScript; da las
+mismas ventas que Python (error relativo < 0.03 %). Si los mosaicos de OpenStreetMap no
+cargan, el plano de manzanas del INEGI sirve de mapa base.
+
 ## Instalación
 
 ```bash
 cd esquina
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q          # 27 pruebas
+python -m pytest -q          # 28 pruebas
 ```
 
 Los datos procesados de Cajeme vienen en `datos/procesados/`, así que los tres productos
@@ -156,7 +172,8 @@ estado. Los precios se actualizan con `INPC_ACTUAL` en `esquina/rutas.py`.
 
 ```
 esquina/          paquete: amai, giros (tabla de equivalencias), calibracion, huff,
-                  mercado, productos (sondeo, radar, atlas, equilibrio), reporte, CLI
+                  mercado, productos (sondeo, radar, atlas, equilibrio), reporte, web, CLI
+web/              app web (index.html + datos exportados)
 etl/              descarga y procesamiento de datos
 datos/procesados  datos listos para los productos (versionados)
 ejemplos/         reportes de muestra
