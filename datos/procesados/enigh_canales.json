@@ -1,0 +1,426 @@
+{
+ "abarrotes": {
+  "nombre": "Tienda de abarrotes o minisúper",
+  "parte_del_canal": 0.2259,
+  "reparto_por_lugar": {
+   "Supermercados": 0.5227,
+   "Tiendas de abarrotes": 0.1824,
+   "Tiendas del ramo": 0.1187,
+   "Tiendas con membresía": 0.0494,
+   "Tiendas de conveniencia": 0.0435,
+   "Persona particular": 0.0171,
+   "Tianguis": 0.0158,
+   "Mercado": 0.0156,
+   "Vendedores ambulantes": 0.0141,
+   "Tiendas departamentales": 0.0082,
+   "Compras fuera del país": 0.0081
+  },
+  "lugares_del_canal": [
+   "Tiendas de abarrotes",
+   "Tiendas de conveniencia"
+  ]
+ },
+ "tortilleria": {
+  "nombre": "Tortillería (maíz o harina)",
+  "parte_del_canal": 0.3873,
+  "reparto_por_lugar": {
+   "Tiendas de abarrotes": 0.4428,
+   "Tiendas del ramo": 0.325,
+   "Supermercados": 0.1446,
+   "Vendedores ambulantes": 0.0363,
+   "Tiendas de conveniencia": 0.0197,
+   "Persona particular": 0.0172,
+   "Mercado": 0.0089
+  },
+  "lugares_del_canal": [
+   "Mercado",
+   "Vendedores ambulantes",
+   "Tiendas del ramo",
+   "Persona particular"
+  ]
+ },
+ "panaderia": {
+  "nombre": "Panadería",
+  "parte_del_canal": 0.3535,
+  "reparto_por_lugar": {
+   "Tiendas de abarrotes": 0.2906,
+   "Supermercados": 0.282,
+   "Tiendas del ramo": 0.2671,
+   "Tiendas con membresía": 0.0428,
+   "Persona particular": 0.0411,
+   "Vendedores ambulantes": 0.0387,
+   "Tiendas de conveniencia": 0.0266,
+   "Mercado": 0.0066
+  },
+  "lugares_del_canal": [
+   "Mercado",
+   "Vendedores ambulantes",
+   "Tiendas del ramo",
+   "Persona particular"
+  ]
+ },
+ "carniceria": {
+  "nombre": "Carnicería o pollería",
+  "parte_del_canal": 0.1829,
+  "reparto_por_lugar": {
+   "Supermercados": 0.6241,
+   "Tiendas del ramo": 0.149,
+   "Tiendas de abarrotes": 0.1389,
+   "Mercado": 0.0339,
+   "Tiendas con membresía": 0.0239,
+   "Tianguis": 0.0143,
+   "Persona particular": 0.0059
+  },
+  "lugares_del_canal": [
+   "Mercado",
+   "Tiendas del ramo"
+  ]
+ },
+ "fruteria": {
+  "nombre": "Frutería y verdulería",
+  "parte_del_canal": 0.1277,
+  "reparto_por_lugar": {
+   "Supermercados": 0.5901,
+   "Tiendas de abarrotes": 0.165,
+   "Tiendas del ramo": 0.1,
+   "Tianguis": 0.0588,
+   "Mercado": 0.0277,
+   "Tiendas de conveniencia": 0.0188,
+   "Tiendas con membresía": 0.0151,
+   "Vendedores ambulantes": 0.0151,
+   "Persona particular": 0.0062
+  },
+  "lugares_del_canal": [
+   "Mercado",
+   "Tiendas del ramo"
+  ]
+ },
+ "farmacia": {
+  "nombre": "Farmacia",
+  "parte_del_canal": 0.9202,
+  "reparto_por_lugar": {
+   "Tiendas del ramo": 0.901,
+   "Supermercados": 0.023,
+   "Mercado": 0.0191,
+   "Internet": 0.0167,
+   "Persona particular": 0.0153,
+   "Tiendas con membresía": 0.0108,
+   "Compras fuera del país": 0.0065
+  },
+  "lugares_del_canal": [
+   "Mercado",
+   "Tiendas del ramo"
+  ]
+ },
+ "ferreteria": {
+  "nombre": "Ferretería y tlapalería",
+  "parte_del_canal": 0.5965,
+  "reparto_por_lugar": {
+   "Tiendas del ramo": 0.5965,
+   "Supermercados": 0.1606,
+   "Persona particular": 0.0913,
+   "Tiendas departamentales": 0.0319,
+   "Tiendas de abarrotes": 0.0319,
+   "Tiendas con membresía": 0.0263,
+   "Internet": 0.0175,
+   "Compras fuera del país": 0.0128,
+   "Tiendas de conveniencia": 0.0122,
+   "Tianguis": 0.012
+  },
+  "lugares_del_canal": [
+   "Tiendas del ramo"
+  ]
+ },
+ "papeleria": {
+  "nombre": "Papelería",
+  "parte_del_canal": 0.4637,
+  "reparto_por_lugar": {
+   "Tiendas del ramo": 0.4637,
+   "Supermercados": 0.4098,
+   "Tiendas departamentales": 0.0301,
+   "Compras fuera del país": 0.0251,
+   "Persona particular": 0.0225,
+   "Internet": 0.0205,
+   "Tianguis": 0.0089,
+   "Tiendas de abarrotes": 0.0059,
+   "Vendedores ambulantes": 0.0053
+  },
+  "lugares_del_canal": [
+   "Tiendas del ramo"
+  ]
+ },
+ "estetica": {
+  "nombre": "Estética, salón de belleza o barbería",
+  "parte_del_canal": 0.9688,
+  "reparto_por_lugar": {
+   "Tiendas del ramo": 0.7764,
+   "Persona particular": 0.1924,
+   "Tianguis": 0.0098,
+   "Supermercados": 0.0091
+  },
+  "lugares_del_canal": [
+   "Tiendas del ramo",
+   "Persona particular"
+  ]
+ },
+ "purificadora": {
+  "nombre": "Purificadora de agua",
+  "parte_del_canal": 0.5157,
+  "reparto_por_lugar": {
+   "Tiendas del ramo": 0.3091,
+   "Tiendas de abarrotes": 0.1852,
+   "Vendedores ambulantes": 0.1661,
+   "Tiendas de conveniencia": 0.1564,
+   "Supermercados": 0.101,
+   "Persona particular": 0.0405,
+   "Tiendas con membresía": 0.0295
+  },
+  "lugares_del_canal": [
+   "Vendedores ambulantes",
+   "Tiendas del ramo",
+   "Persona particular"
+  ]
+ },
+ "lavanderia": {
+  "nombre": "Lavandería o tintorería",
+  "parte_del_canal": 0.9497,
+  "reparto_por_lugar": {
+   "Tiendas del ramo": 0.8318,
+   "Persona particular": 0.1179,
+   "Supermercados": 0.038,
+   "Tiendas con membresía": 0.0068
+  },
+  "lugares_del_canal": [
+   "Tiendas del ramo",
+   "Persona particular"
+  ]
+ },
+ "veterinaria": {
+  "nombre": "Veterinaria o tienda de mascotas",
+  "parte_del_canal": 0.2165,
+  "reparto_por_lugar": {
+   "Supermercados": 0.4634,
+   "Tiendas del ramo": 0.1937,
+   "Tiendas con membresía": 0.1437,
+   "Tiendas de abarrotes": 0.0923,
+   "Compras fuera del país": 0.0374,
+   "Tiendas de conveniencia": 0.0259,
+   "Persona particular": 0.0228,
+   "Mercado": 0.0087,
+   "Tianguis": 0.0075
+  },
+  "lugares_del_canal": [
+   "Tiendas del ramo",
+   "Persona particular"
+  ]
+ },
+ "gimnasio": {
+  "nombre": "Gimnasio",
+  "parte_del_canal": 1.0,
+  "reparto_por_lugar": {},
+  "lugares_del_canal": [
+   "todos"
+  ]
+ },
+ "taller": {
+  "nombre": "Taller mecánico o de hojalatería",
+  "parte_del_canal": 0.9607,
+  "reparto_por_lugar": {
+   "Tiendas del ramo": 0.7514,
+   "Persona particular": 0.2093,
+   "Supermercados": 0.0103,
+   "Compras fuera del país": 0.009,
+   "Tiendas departamentales": 0.0068,
+   "Vendedores ambulantes": 0.006
+  },
+  "lugares_del_canal": [
+   "No aplica / sin dato",
+   "Tiendas del ramo",
+   "Persona particular"
+  ]
+ },
+ "lavado_autos": {
+  "nombre": "Lavado de autos",
+  "parte_del_canal": 1.0,
+  "reparto_por_lugar": {},
+  "lugares_del_canal": [
+   "todos"
+  ]
+ },
+ "llantera": {
+  "nombre": "Llantera",
+  "parte_del_canal": 0.7745,
+  "reparto_por_lugar": {
+   "Tiendas del ramo": 0.6981,
+   "Persona particular": 0.0765,
+   "Supermercados": 0.0607,
+   "Tiendas con membresía": 0.0534,
+   "Compras fuera del país": 0.0489,
+   "Tiendas departamentales": 0.0335,
+   "Internet": 0.0177
+  },
+  "lugares_del_canal": [
+   "No aplica / sin dato",
+   "Tiendas del ramo",
+   "Persona particular"
+  ]
+ },
+ "consultorio": {
+  "nombre": "Consultorio médico",
+  "parte_del_canal": 1.0,
+  "reparto_por_lugar": {},
+  "lugares_del_canal": [
+   "todos"
+  ]
+ },
+ "dentista": {
+  "nombre": "Consultorio dental",
+  "parte_del_canal": 1.0,
+  "reparto_por_lugar": {},
+  "lugares_del_canal": [
+   "todos"
+  ]
+ },
+ "ropa": {
+  "nombre": "Tienda de ropa",
+  "parte_del_canal": 0.1962,
+  "reparto_por_lugar": {
+   "Tiendas departamentales": 0.3124,
+   "Tiendas del ramo": 0.1962,
+   "Compras fuera del país": 0.1437,
+   "Internet": 0.0954,
+   "Tianguis": 0.0809,
+   "Supermercados": 0.0643,
+   "Persona particular": 0.0627,
+   "Tiendas con membresía": 0.0268,
+   "Mercado": 0.0118
+  },
+  "lugares_del_canal": [
+   "Tiendas del ramo"
+  ]
+ },
+ "deposito": {
+  "nombre": "Depósito de cerveza",
+  "parte_del_canal": 0.2152,
+  "reparto_por_lugar": {
+   "Tiendas de conveniencia": 0.5815,
+   "Tiendas del ramo": 0.2152,
+   "Supermercados": 0.1228,
+   "Tiendas de abarrotes": 0.0654
+  },
+  "lugares_del_canal": [
+   "Tiendas del ramo"
+  ]
+ },
+ "cafeteria": {
+  "nombre": "Cafetería o nevería",
+  "parte_del_canal": 0.0207,
+  "reparto_por_lugar": {
+   "Restaurantes": 0.5151,
+   "Fondas, loncherías, torterías": 0.2992,
+   "Tiendas del ramo": 0.0716,
+   "Vendedores ambulantes": 0.0323,
+   "Cafeterías": 0.0207,
+   "Persona particular": 0.0188,
+   "Tianguis": 0.0141,
+   "Supermercados": 0.0082,
+   "Mercado": 0.0064,
+   "Tiendas de abarrotes": 0.0051
+  },
+  "lugares_del_canal": [
+   "Cafeterías"
+  ]
+ },
+ "restaurante": {
+  "nombre": "Restaurante (servicio a la mesa)",
+  "parte_del_canal": 0.5192,
+  "reparto_por_lugar": {
+   "Restaurantes": 0.5192,
+   "Fondas, loncherías, torterías": 0.3015,
+   "Tiendas del ramo": 0.0704,
+   "Vendedores ambulantes": 0.0322,
+   "Cafeterías": 0.0208,
+   "Persona particular": 0.0187,
+   "Tianguis": 0.0142,
+   "Mercado": 0.0064
+  },
+  "lugares_del_canal": [
+   "Restaurantes"
+  ]
+ },
+ "fonda": {
+  "nombre": "Fonda, taquería o antojitos",
+  "parte_del_canal": 0.4769,
+  "reparto_por_lugar": {
+   "Restaurantes": 0.4469,
+   "Fondas, loncherías, torterías": 0.2596,
+   "Tiendas del ramo": 0.1585,
+   "Vendedores ambulantes": 0.0362,
+   "Persona particular": 0.0295,
+   "Cafeterías": 0.0179,
+   "Tianguis": 0.0153,
+   "Tiendas de abarrotes": 0.0112,
+   "Supermercados": 0.0095,
+   "Mercado": 0.0074
+  },
+  "lugares_del_canal": [
+   "Mercado",
+   "Tianguis",
+   "Vendedores ambulantes",
+   "Tiendas del ramo",
+   "Fondas, loncherías, torterías"
+  ]
+ },
+ "comida_llevar": {
+  "nombre": "Pizzas, hamburguesas o pollos para llevar",
+  "parte_del_canal": 0.8863,
+  "reparto_por_lugar": {
+   "Tiendas del ramo": 0.8371,
+   "Supermercados": 0.0598,
+   "Vendedores ambulantes": 0.0268,
+   "Tianguis": 0.0185,
+   "Persona particular": 0.0161,
+   "Tiendas con membresía": 0.0157,
+   "Tiendas de abarrotes": 0.0134
+  },
+  "lugares_del_canal": [
+   "Mercado",
+   "Tianguis",
+   "Vendedores ambulantes",
+   "Tiendas del ramo"
+  ]
+ },
+ "optica": {
+  "nombre": "Óptica",
+  "parte_del_canal": 0.9184,
+  "reparto_por_lugar": {
+   "Tiendas del ramo": 0.9184,
+   "Mercado": 0.0229,
+   "Tiendas departamentales": 0.0182,
+   "Tiendas con membresía": 0.0143,
+   "Compras fuera del país": 0.0099,
+   "Supermercados": 0.0054
+  },
+  "lugares_del_canal": [
+   "Tiendas del ramo"
+  ]
+ },
+ "floreria": {
+  "nombre": "Florería",
+  "parte_del_canal": 0.7073,
+  "reparto_por_lugar": {
+   "Tiendas del ramo": 0.644,
+   "Supermercados": 0.1247,
+   "Vendedores ambulantes": 0.0632,
+   "Tianguis": 0.0607,
+   "Persona particular": 0.0562,
+   "Tiendas departamentales": 0.0246,
+   "Mercado": 0.0153,
+   "Tiendas con membresía": 0.0069
+  },
+  "lugares_del_canal": [
+   "Vendedores ambulantes",
+   "Tiendas del ramo"
+  ]
+ }
+}

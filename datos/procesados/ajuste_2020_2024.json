@@ -1,0 +1,72 @@
+{
+ "x_internet": {
+  "censo_2020": 0.654,
+  "enigh_2024": 0.803,
+  "logit": 0.7716
+ },
+ "x_auto": {
+  "censo_2020": 0.663,
+  "enigh_2024": 0.697,
+  "logit": 0.1531
+ },
+ "x_pc": {
+  "censo_2020": 0.47,
+  "enigh_2024": 0.506,
+  "logit": 0.1452
+ },
+ "x_tvpaga": {
+  "censo_2020": 0.589,
+  "enigh_2024": 0.494,
+  "logit": -0.3861
+ },
+ "x_streaming": {
+  "censo_2020": 0.265,
+  "enigh_2024": 0.385,
+  "logit": 0.5504
+ },
+ "x_lavadora": {
+  "censo_2020": 0.788,
+  "enigh_2024": 0.779,
+  "logit": -0.0573
+ },
+ "x_micro": {
+  "censo_2020": 0.608,
+  "enigh_2024": 0.613,
+  "logit": 0.0187
+ },
+ "x_dorm2": {
+  "censo_2020": 0.715,
+  "enigh_2024": 0.76,
+  "logit": 0.2365
+ },
+ "x_cuartos3": {
+  "censo_2020": 0.842,
+  "enigh_2024": 0.852,
+  "logit": 0.0774
+ },
+ "ocupantes": {
+  "censo_2020": 3.323,
+  "enigh_2024": 3.204,
+  "factor": 0.9641
+ },
+ "ocupados": {
+  "censo_2020": 1.617,
+  "enigh_2024": 1.565,
+  "factor": 0.9681
+ },
+ "escolaridad": {
+  "censo_2020": 10.685,
+  "enigh_2024": 11.181,
+  "factor": 1.0465
+ },
+ "posbasica": {
+  "censo_2020": 0.54,
+  "enigh_2024": 0.605,
+  "logit": 0.2694
+ },
+ "imss": {
+  "censo_2020": 0.555,
+  "enigh_2024": 0.585,
+  "logit": 0.1223
+ }
+}

@@ -1,0 +1,27 @@
+giro,nombre,demanda_canal_mdp,gasto_categoria_mdp,ingresos_ce_mdp,negocios_ce,ce_incompleto,cociente_ce_entre_modelo
+abarrotes,Tienda de abarrotes o minisúper,1894.9,8489.3,4696.6,1747,False,2.48
+tortilleria,Tortillería (maíz o harina),193.6,497.6,522.6,720,False,2.7
+panaderia,Panadería,36.8,101.2,331.8,158,False,9.03
+carniceria,Carnicería o pollería,225.8,1236.2,1515.2,147,False,6.71
+fruteria,Frutería y verdulería,142.9,1093.8,633.4,143,False,4.43
+farmacia,Farmacia,188.7,207.5,1515.6,194,False,8.03
+ferreteria,Ferretería y tlapalería,105.0,182.2,1062.2,225,False,10.12
+papeleria,Papelería,120.4,260.6,212.4,258,False,1.76
+estetica,"Estética, salón de belleza o barbería",297.7,307.1,340.8,1228,False,1.14
+purificadora,Purificadora de agua,55.4,108.7,300.9,235,False,5.43
+lavanderia,Lavandería o tintorería,51.7,53.9,77.2,67,False,1.49
+veterinaria,Veterinaria o tienda de mascotas,35.0,175.5,11.7,75,True,0.33
+gimnasio,Gimnasio,38.8,38.8,,132,True,
+taller,Taller mecánico o de hojalatería,113.4,118.7,709.4,975,False,6.26
+lavado_autos,Lavado de autos,47.4,47.4,60.0,105,False,1.27
+llantera,Llantera,82.8,101.6,472.6,171,False,5.71
+consultorio,Consultorio médico,108.9,108.9,244.1,409,False,2.24
+dentista,Consultorio dental,65.1,65.1,158.2,210,False,2.43
+ropa,Tienda de ropa,133.3,664.4,531.6,396,True,3.99
+deposito,Depósito de cerveza,25.4,118.9,446.7,284,False,17.61
+cafeteria,Cafetería o nevería,53.5,2435.5,565.2,354,False,10.56
+restaurante,Restaurante (servicio a la mesa),1269.8,2417.3,1246.5,573,False,0.98
+fonda,"Fonda, taquería o antojitos",1292.9,2777.2,918.9,920,False,0.71
+comida_llevar,"Pizzas, hamburguesas o pollos para llevar",259.9,294.2,455.2,428,False,1.75
+optica,Óptica,25.7,28.6,,53,True,
+floreria,Florería,3.1,4.5,81.5,105,False,26.63

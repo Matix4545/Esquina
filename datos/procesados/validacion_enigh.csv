@@ -1,0 +1,67 @@
+metodo,indicador,r2
+promedio regional (sin datos de la manzana),gasto_mes,-0.002
+promedio regional (sin datos de la manzana),ingreso_mes,-0.005
+promedio regional (sin datos de la manzana),g_abarrotes,-0.002
+promedio regional (sin datos de la manzana),g_tortilleria,-0.001
+promedio regional (sin datos de la manzana),g_farmacia,-0.0
+promedio regional (sin datos de la manzana),g_estetica,-0.0
+promedio regional (sin datos de la manzana),g_fonda,-0.001
+promedio regional (sin datos de la manzana),g_restaurante,-0.0
+promedio regional (sin datos de la manzana),g_taller,-0.0
+promedio regional (sin datos de la manzana),g_ropa,-0.001
+calibración τ0=0.25,gasto_mes,0.342
+calibración τ0=0.25,ingreso_mes,0.346
+calibración τ0=0.25,g_abarrotes,0.082
+calibración τ0=0.25,g_tortilleria,0.04
+calibración τ0=0.25,g_farmacia,0.013
+calibración τ0=0.25,g_estetica,0.093
+calibración τ0=0.25,g_fonda,0.041
+calibración τ0=0.25,g_restaurante,0.127
+calibración τ0=0.25,g_taller,0.057
+calibración τ0=0.25,g_ropa,0.013
+calibración τ0=0.25,nse_error_reparto,0.372
+calibración τ0=1,gasto_mes,0.381
+calibración τ0=1,ingreso_mes,0.402
+calibración τ0=1,g_abarrotes,0.096
+calibración τ0=1,g_tortilleria,0.052
+calibración τ0=1,g_farmacia,0.013
+calibración τ0=1,g_estetica,0.1
+calibración τ0=1,g_fonda,0.043
+calibración τ0=1,g_restaurante,0.149
+calibración τ0=1,g_taller,0.066
+calibración τ0=1,g_ropa,0.013
+calibración τ0=1,nse_error_reparto,0.357
+calibración τ0=4,gasto_mes,0.393
+calibración τ0=4,ingreso_mes,0.423
+calibración τ0=4,g_abarrotes,0.098
+calibración τ0=4,g_tortilleria,0.056
+calibración τ0=4,g_farmacia,0.011
+calibración τ0=4,g_estetica,0.095
+calibración τ0=4,g_fonda,0.039
+calibración τ0=4,g_restaurante,0.154
+calibración τ0=4,g_taller,0.069
+calibración τ0=4,g_ropa,0.01
+calibración τ0=4,nse_error_reparto,0.35
+calibración τ0=16,gasto_mes,0.395
+calibración τ0=16,ingreso_mes,0.429
+calibración τ0=16,g_abarrotes,0.096
+calibración τ0=16,g_tortilleria,0.055
+calibración τ0=16,g_farmacia,0.009
+calibración τ0=16,g_estetica,0.085
+calibración τ0=16,g_fonda,0.035
+calibración τ0=16,g_restaurante,0.154
+calibración τ0=16,g_taller,0.068
+calibración τ0=16,g_ropa,0.008
+calibración τ0=16,nse_error_reparto,0.347
+calibración τ0=64,gasto_mes,0.396
+calibración τ0=64,ingreso_mes,0.43
+calibración τ0=64,g_abarrotes,0.095
+calibración τ0=64,g_tortilleria,0.055
+calibración τ0=64,g_farmacia,0.008
+calibración τ0=64,g_estetica,0.079
+calibración τ0=64,g_fonda,0.031
+calibración τ0=64,g_restaurante,0.153
+calibración τ0=64,g_taller,0.067
+calibración τ0=64,g_ropa,0.007
+calibración τ0=64,nse_error_reparto,0.346
+promedio regional (sin datos de la manzana),nse_error_reparto,0.443

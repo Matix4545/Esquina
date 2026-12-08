@@ -1,0 +1,9 @@
+# Datos crudos: se bajan con `python -m etl.descargar` (≈ 1.6 GB descomprimidos)
+datos/crudos/
+# Se regenera con `python -m etl.enigh` (8 MB)
+datos/procesados/enigh_hogares.parquet
+# Reportes que genera la línea de comandos (los de ejemplo van en ejemplos/)
+reportes/
+__pycache__/
+.pytest_cache/
+.venv/
